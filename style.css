@@ -1,0 +1,1592 @@
+/* =========================================
+   ЗАГОТОВКА ДЛЯ ВАШИХ ШРИФТОВ
+   ========================================= */
+/* Раскомментируй этот блок и положи файлы шрифтов в папку fonts */
+/*
+@font-face {
+    font-family: 'MyCustomFont';
+    src: url('fonts/MyFont-Regular.woff2') format('woff2'),
+         url('fonts/MyFont-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+*/
+
+:root {
+    /* Здесь вы можете поменять название шрифта на ваше, после того как подключите его выше */
+    --main-font: 'Arial', sans-serif;
+    
+    --primary-color: #7cb342; /* Зеленый цвет кнопок и акцентов */
+    --primary-hover: #689f38;
+    --text-dark: #333333;
+    --text-gray: #666666;
+    --bg-light: #f5f5f5;
+    --bg-gray: #e0e0e0;
+    --white: #ffffff;
+    --border-color: #dddddd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--main-font);
+    color: var(--text-dark);
+    line-height: 1.5;
+    background-color: var(--white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 40px;
+    margin-top: 60px;
+    color: var(--text-dark);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    text-align: center;
+}
+
+/* .btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+} */
+
+/* Кнопки */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* --- HEADER --- */
+.header {
+    background-color: var(--white);
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top : 0;
+    z-index: 100;
+}
+
+.header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    
+    width: auto;
+}
+
+.nav__list {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.header__contacts {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+.contact-link {
+    white-space: nowrap; /* Запрещаем переносить текст контактов на новую строку */
+}
+
+/* Запрещаем иконкам сжиматься */
+.contact-link img, 
+.footer-socials img {
+    flex-shrink: 0; 
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.contact-item img {
+    height: 20px;
+}
+
+/* .contact-item.phone {
+    
+    color: var(--text-dark);
+} */
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger span {
+    width: 25px;
+    height: 2px;
+    background-color: var(--text-dark);
+}
+
+/* =========================================
+   HERO СЕКЦИЯ
+   ========================================= */
+.hero {
+    background-color: var(--bg-light);
+    padding: 120px 0 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Имитация белой волнистой фигуры на фоне */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -17%;
+    width: 70%;
+    height: 190%;
+    background-color: var(--white);
+    border-radius: 50% 0 0 50%;
+    z-index: 0;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-text h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: var(--text-dark);
+}
+
+.hero-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.hero-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.hero-list span {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* =========================================
+   МЫ ПРОИЗВОДИМ
+   ========================================= */
+.produce-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.produce-card {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.produce-card img {
+    width: 100%;
+    
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.produce-card:hover img {
+    transform: scale(1.05);
+}
+
+.produce-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 15px 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   КАТАЛОГ
+   ========================================= */
+.catalog {
+    background-color: var(--white);
+    /* padding-bottom: 60px; */
+}
+
+.catalog-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    font-size: 15px;
+    color: var(--text-gray);
+    cursor: pointer;
+    padding: 5px 10px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    color: var(--primary-color);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -16px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    text-align: left;
+    transition: box-shadow 0.3s ease;
+    background: var(--white);
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-img {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.product-img img {
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.product-title {
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 10px;
+    min-height: 40px;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-dims {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+
+.product-dims div {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    color: var(--text-gray);
+}
+
+.product-dims strong {
+    color: var(--text-dark);
+    font-size: 12px;
+}
+
+/* =========================================
+   ПРЕИМУЩЕСТВА
+   ========================================= */
+.advantages {
+    background-color: var(--white);
+    padding-bottom: 60px;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.advantage-card {
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    padding: 30px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.adv-icon {
+    margin-bottom: 15px;
+    height: 60px;
+    width: auto;
+}
+
+.advantage-card h3 {
+    font-size: 16px;
+    font-weight: normal;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.advantage-card p {
+    font-size: 13px;
+    color: var(--text-gray);
+    line-height: 1.5;
+}
+
+/* =========================================
+   КОНСУЛЬТАЦИЯ
+   ========================================= */
+.consultation {
+    background-color: var(--bg-light);
+    padding: 60px 0;
+}
+
+.consult-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.consult-info {
+    flex: 1;
+}
+
+.consult-info h2 {
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 30px;
+    line-height: 1.3;
+}
+
+.consult-list {
+    list-style: none;
+}
+
+.consult-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.consult-list span {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.consult-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.consult-form-wrapper {
+    flex: 1;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.consult-form-wrapper h3 {
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.consult-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.consult-form input[type="text"],
+.consult-form input[type="tel"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.consult-form input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--text-gray);
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    margin-top: 3px;
+}
+
+
+/* --- REVIEWS (SLIDER) --- */
+.reviews {
+    padding: 60px 0;
+    background-color: var(--white);
+}
+
+.slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+
+
+.slider-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+.slider-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.4s ease-in-out;
+}
+
+.review-card {
+    flex: 0 0 calc(33.333% - 14px); /* Показываем 3 карточки */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+
+
+
+
+.review-card__header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.review-card__header h4 {
+    font-size: 14px;
+}
+
+.review-date {
+    font-size: 10px;
+    color: var(--text-gray);
+}
+
+.stars img {
+    height: 12px;
+}
+
+
+
+
+.review-text {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.review-images {
+    display: flex;
+    gap: 10px;
+}
+
+.review-images img {
+    width: calc(50% - 5px);
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    max-width: 100% !important;
+}
+
+
+.slider-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+
+
+
+
+.slider-progress {
+    width: 100%;
+    height: 2px;
+    background-color: var(--border-color);
+    margin-top: 20px;
+    position: relative;
+}
+
+.slider-progress__bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 75%; /* стартовое значение, JS пересчитает его сам */
+    transition: left 0.4s ease-in-out, width 0.4s ease-in-out;
+}
+
+/* =========================================
+   ПАРТНЕРЫ
+   ========================================= */
+.partners {
+    padding: 40px 0 100px;
+    background: var(--bg-light);
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: center;
+    justify-items: center;
+}
+
+.partners-grid img {
+    max-width: 150px;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s;
+}
+
+.partners-grid img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+/* --- SEO TEXT --- */
+.seo-text {
+    padding: 60px 0;
+    background-color: var(--white);
+}
+
+.seo-content {
+    font-size: 12px;
+    color: var(--text-gray);
+    line-height: 1.6;
+}
+
+.seo-content h3 {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin: 20px 0 10px;
+}
+
+.seo-content p {
+    margin-bottom: 15px;
+}
+
+.seo-content ul {
+    margin-bottom: 15px;
+    padding-left: 20px;
+}
+
+.seo-content li {
+    margin-bottom: 5px;
+    position: relative;
+}
+/* Простая имитация маркеров списка, так как стандартные убраны */
+.seo-content li::before {
+    content: "•";
+    position: absolute;
+    left: -15px;
+    color: var(--text-dark);
+}
+
+
+
+
+/* --- FOOTER --- */
+.footer {
+    background-color: #333;
+    color: #aaa;
+    padding: 30px 0 15px;
+    font-size: 12px;
+}
+
+.footer__nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.footer__nav a:hover {
+    color: var(--white);
+}
+
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #444;
+    padding-top: 15px;
+}
+
+.socials {
+    display: flex;
+    gap: 10px;
+}
+
+.socials img {
+    width: 40px;
+    
+    border-radius: 50%;
+    
+    padding: 4px;
+}
+
+
+/* Стили для модального окна */
+.modal {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* Затемнение фона */
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    max-width: 400px;
+    width: 90%;
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+.close-btn:hover { color: #333; }
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   АДАПТИВ (Планшеты и Телефоны)
+   ========================================= */
+
+/* --- ПЛАНШЕТЫ (до 1024px) --- */
+@media (max-width: 1024px) {
+
+    /* Настройки для сеток на планшете (2 колонки) */
+    .produce-grid,
+    .catalog-grid,
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .consult-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .consult-image {
+        display: none;
+    }
+
+    .review-card {
+        min-width: calc(50% - 10px);
+    }
+
+    .partners-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    /* Анимация бургера в крестик */
+    .burger span { transition: 0.3s ease-in-out; }
+    .burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+/* --- ТЕЛЕФОНЫ (до 768px) --- */
+@media (max-width: 768px) {
+   
+    /* 3. СЕКЦИИ И СЕТКИ (всё в одну колонку, как на скринах) */
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .hero-list li {
+        justify-content: center;
+    }
+
+    .hero::before {
+        display: none; /* Убираем сложный фон на телефоне */
+    }
+
+    .produce-grid,
+    .catalog-grid,
+    .advantages-grid,
+    .partners-grid {
+        grid-template-columns: 1fr; /* 1 колонка */
+    }
+
+    /* Каталог */
+    .catalog-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+    /* Отзывы */
+    .review-card {
+        min-width: 100%;
+    }
+
+    .slider-btn {
+        background: rgba(255,255,255,0.8);
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .prev-btn { left: -5px; }
+    .next-btn { right: -5px; }
+
+    /* Форма */
+    .consult-form-wrapper {
+        padding: 20px;
+    }
+
+    
+}
+
+@media (max-width: 768px) {
+    /* ... твои другие стили для мобилок ... */
+
+    /* --- ПОДВАЛ (FOOTER) --- */
+    .footer {
+        padding: 40px 20px;
+    }
+
+    .footer-container {
+        flex-direction: column; /* Все элементы друг под другом */
+        align-items: center;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .footer-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .footer-nav a {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    /* Блок с копирайтом и политикой */
+    .footer-copyright {
+        width: 100%;
+        border-top: 1px solid #555; /* Та самая разделительная полоса */
+        padding-top: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 12px;
+        color: #ccc; /* Чуть светлее текст */
+    }
+
+    /* Иконки соцсетей */
+    .footer-socials {
+        display: flex;
+        justify-content: center;
+        gap: 15px; /* Расстояние между иконками */
+        margin-top: 10px;
+    }
+
+}
+
+/* =========================================
+   ФИКС ДЛЯ ТЕЛЕФОНОВ (v2)
+   ========================================= */
+@media (max-width: 768px) {
+    
+
+    /* --- ПОДВАЛ --- */
+    /* Находим контейнер подвала и делаем колонку */
+    .footer__container, .footer-container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 20px !important;
+    }
+
+    /* Меню в подвале - в колонку */
+    .footer__nav ul, .footer-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 15px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Нижняя часть подвала (копирайт) */
+    .footer__bottom, .footer-copyright {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+        border-top: 1px solid #555 !important; /* Линия */
+        padding-top: 20px !important;
+        font-size: 12px !important;
+        text-align: center !important;
+    }
+
+    /* Иконки соцсетей */
+    .footer__socials, .footer-socials {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 15px !important;
+        margin-top: 10px !important;
+    }
+
+    .footer__socials img, .footer-socials img {
+        width: 40px !important;
+        height: 40px !important;
+        object-fit: contain !important;
+    }
+}
+
+
+
+
+/* =========================================
+   ФИКС: ПОЛОСА ПРОКРУТКИ
+   ========================================= */
+
+    /* --- 2. УБИРАЕМ ПОЛОСУ ПРОКРУТКИ В КАТАЛОГЕ --- */
+    .catalog-tabs {
+        /* Прячем скроллбар для Firefox */
+        scrollbar-width: none; 
+        /* Прячем скроллбар для IE/Edge */
+        -ms-overflow-style: none; 
+    }
+
+    /* Прячем скроллбар для Chrome, Safari, Opera */
+    .catalog-tabs::-webkit-scrollbar {
+        display: none; 
+    }
+
+    /* Запрещаем кнопкам сжиматься, чтобы текст не ломался */
+    .tab-btn {
+        flex-shrink: 0; 
+    }
+
+
+
+
+ /* =========================================
+   ФИНАЛЬНЫЙ ЧИСТЫЙ КОД ДЛЯ ШАПКИ
+ ========================================= */
+
+/* 1. Убираем верхнюю полосу */
+.header {
+    border-top: none !important;
+}
+
+/* Базовые стили (Десктоп) */
+.header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.burger {
+    display: none;
+}
+
+.mobile-contacts {
+    display: none;
+}
+
+/* --- ПЛАНШЕТЫ И ТЕЛЕФОНЫ (до 1024px) --- */
+@media (max-width: 1024px) {
+    /* Шапка: лого слева, бургер справа */
+    .header__inner {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    .logo { flex-shrink: 0; }
+
+    .burger {
+        display: flex;
+        flex-shrink: 0;
+        z-index: 10000;
+    }
+
+    /* Контакты в шапке */
+    .header__contacts {
+        display: flex;
+        flex-grow: 1; 
+        justify-content: center; 
+        margin: 0 20px;
+    }
+
+    /* Выпадающее меню */
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: 20px 0;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        z-index: 9999;
+        text-align: center;
+    }
+
+    /* Когда меню открыто */
+    .nav.active {
+        display: flex;
+    }
+
+    /* ПРИНУДИТЕЛЬНО ВОЗВРАЩАЕМ ССЫЛКИ ВНУТРИ МЕНЮ */
+    .nav.active .nav__list {
+        display: flex !important;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .nav.active .nav__list a {
+        font-size: 16px;
+        color: var(--text-dark);
+        display: block;
+    }
+
+    /* Контакты внутри меню (появляются только когда открыт бургер) */
+    .nav.active .mobile-contacts {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        width: 100%;
+    }
+
+    .nav.active .mobile-contacts a, 
+    .nav.active .mobile-contacts .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        color: var(--text-dark);
+    }
+}
+
+/* --- ПЛАНШЕТЫ (от 769px до 1024px) --- */
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Контакты в шапке в РЯД */
+    .header__contacts {
+        flex-direction: row;
+        gap: 20px;
+    }
+    .contact-item {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+/* --- ТЕЛЕФОНЫ (до 768px) --- */
+@media (max-width: 768px) {
+    /* Контакты в шапке в КОЛОНКУ и мелким шрифтом */
+    .header__contacts {
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+    }
+    .contact-item {
+        gap: 5px;
+        white-space: nowrap;
+    }
+    .contact-item span {
+        font-size: 9px;
+    }
+    .contact-item img {
+        height: 12px;
+        width: auto;
+    }
+}
+
+
+
+/* =========================================
+   ФИНАЛЬНЫЕ НАСТРОЙКИ СЛАЙДЕРА, КНОПКИ И ШАПКИ
+   ========================================= */
+
+/* --- 1. ШАПКА --- */
+.header { border-top: none !important; }
+.burger { display: none; }
+.mobile-contacts { display: none; }
+
+@media (max-width: 1024px) {
+    .header__inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; }
+    .logo { flex-shrink: 0; }
+    .burger { display: flex; flex-shrink: 0; z-index: 10000; }
+    .header__contacts { display: flex; flex-grow: 1; justify-content: center; margin: 0 20px; }
+    
+    .nav {
+        display: none; position: absolute; top: 100%; left: 0; width: 100%;
+        background-color: var(--white); flex-direction: column; padding: 20px 0;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1); z-index: 9999; text-align: center;
+    }
+    .nav.active { display: flex; }
+    .nav.active .nav__list { display: flex !important; flex-direction: column; gap: 15px; width: 100%; margin-bottom: 20px; }
+    .nav.active .nav__list a { font-size: 16px; color: var(--text-dark); display: block; }
+    
+    .nav.active .mobile-contacts {
+        display: flex !important; flex-direction: column; align-items: center; gap: 15px;
+        padding-top: 20px; border-top: 1px solid #eee; width: 100%;
+    }
+    .nav.active .mobile-contacts a { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-dark); }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .header__contacts { flex-direction: row !important; justify-content: center !important; align-items: center !important; gap: 15px !important; margin: 0 10px !important; }
+    .contact-item { font-size: 14px !important; white-space: nowrap !important; }
+    .contact-item img { height: 18px !important; }
+}
+
+@media (max-width: 767px) {
+    .header__contacts { flex-direction: column !important; gap: 4px !important; align-items: flex-start !important; margin: 0 15px !important; }
+    .contact-item span { font-size: 9px !important; }
+    .contact-item img { height: 12px !important; width: auto !important; }
+}
+
+/* --- 2. СЛАЙДЕР ОТЗЫВОВ (ИДЕАЛЬНЫЙ) --- */
+.slider-viewport {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scrollbar-width: none !important; 
+    -ms-overflow-style: none !important;
+    width: 100% !important;
+    padding-bottom: 15px !important;
+}
+
+.slider-viewport::-webkit-scrollbar { display: none !important; }
+
+.slider-track {
+    display: flex !important;
+    gap: 20px !important;
+    flex-wrap: nowrap !important;
+    transition: none !important; 
+}
+
+.review-card {
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Железобетонная ширина (без обрезков) */
+@media (min-width: 1025px) {
+    .review-card { flex: 0 0 calc(33.333% - 13.33px) !important; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    .review-card { flex: 0 0 calc(50% - 10px) !important; }
+}
+@media (max-width: 768px) {
+    .review-card { flex: 0 0 100% !important; }
+}
+
+/* --- 3. КНОПКА "ПОКАЗАТЬ ЕЩЁ" --- */
+.read-more-btn {
+    display: none; /* JS включает её, если текст не влезает */
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 5px 0;
+    margin-top: 5px;
+}
+
+.review-text.expanded {
+    -webkit-line-clamp: unset !important; 
+    overflow: visible !important;
+    display: block !important;
+}
+
+/* --- 4. ПРОКРУТКА КАТАЛОГА (БЕЗ ПОЛОСЫ) --- */
+.catalog-tabs { scrollbar-width: none; -ms-overflow-style: none; }
+.catalog-tabs::-webkit-scrollbar { display: none; }
+.tab-btn { flex-shrink: 0; }
+
+
+
+/* =========================================
+   АБСОЛЮТНЫЙ ФИНАЛ ДЛЯ СЛАЙДЕРА (УБИРАЕМ ЗАДЕРЖКИ И БАГИ)
+   ========================================= */
+
+/* 1. Убираем задержку зеленой полоски (отключаем анимацию) */
+.slider-progress__bar {
+    transition: none !important; 
+}
+
+/* 2. Отключаем старые трансформации, чтобы нативный скролл работал идеально */
+.slider-track {
+    display: flex !important;
+    gap: 20px !important;
+    flex-wrap: nowrap !important;
+    transition: none !important; 
+    width: 100% !important;
+}
+
+/* 3. Разрешаем скролл и скрываем скроллбар */
+.slider-viewport {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scrollbar-width: none !important; 
+    -ms-overflow-style: none !important;
+    width: 100% !important;
+    padding-bottom: 15px !important;
+    flex: 1 !important; 
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+.slider-viewport::-webkit-scrollbar { display: none !important; }
+
+/* 4. Базовые настройки карточки */
+.review-card {
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important; /* Убиваем старый min-width, который ломал телефон */
+}
+
+/* 5. ЖЕСТКИЕ РАЗМЕРЫ ДЛЯ ВСЕХ УСТРОЙСТВ (с учетом 768px) */
+
+/* ПК (от 1025px) - 3 карточки */
+@media (min-width: 1025px) {
+    .review-card { 
+        flex: 0 0 calc(33.333% - 13.33px) !important; 
+        width: calc(33.333% - 13.33px) !important;
+        max-width: calc(33.333% - 13.33px) !important;
+    }
+}
+
+/* Планшет (от 768px до 1024px) - 2 карточки */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .review-card { 
+        flex: 0 0 calc(50% - 10px) !important; 
+        width: calc(50% - 10px) !important;
+        max-width: calc(50% - 10px) !important;
+    }
+}
+
+/* Телефон (до 767px) - 1 карточка */
+@media (max-width: 767px) {
+    .review-card { 
+        flex: 0 0 100% !important; 
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+
+
+/* =========================================
+   ФИКС ЗЕЛЕНОЙ ПОЛОСКИ В КАТАЛОГЕ
+   ========================================= */
+@media (max-width: 768px) {
+    .catalog-tabs {
+        /* Возвращаем отступ как на ПК, чтобы линия была ровно под текстом */
+        padding-bottom: 15px !important; 
+        
+        /* Скрываем полосы прокрутки во всех браузерах */
+        scrollbar-width: none !important; 
+        -ms-overflow-style: none !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important; 
+    }
+    
+    /* Для Chrome, Safari, Opera */
+    .catalog-tabs::-webkit-scrollbar {
+        display: none !important;
+        height: 0 !important;
+        width: 0 !important;
+    }
+
+    /* Опускаем зеленую полоску ровно на серую линию (15px + 1px толщина линии) */
+    .tab-btn.active::after {
+        bottom: -16px !important; 
+        height: 3px !important;
+    }
+}
+
+
+
+/* =========================================
+   ИДЕАЛЬНОЕ ВЫРАВНИВАНИЕ КОНТАКТОВ (ЦЕНТР)
+   ========================================= */
+@media (max-width: 768px) {
+    .header__inner {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    /* Контакты занимают всё свободное место и выравниваются по центру */
+    .header__contacts {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-grow: 1 !important; /* Растягиваем блок */
+        align-items: center !important; /* Центрируем элементы внутри */
+        justify-content: center !important;
+        text-align: center !important;
+        gap: 4px !important;
+        margin: 0 !important;
+    }
+
+    /* Каждая строчка контактов тоже выравнивается по центру */
+    .contact-item {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5px !important;
+    }
+
+    /* Размеры шрифта и иконок, чтобы всё влезало */
+    .contact-item span {
+        font-size: 10px !important;
+    }
+
+    .contact-item img {
+        height: 13px !important;
+        width: auto !important;
+    }
+}
+
+/* Для самых маленьких телефонов (до 420px) делаем чуть мельче */
+@media (max-width: 420px) {
+    .contact-item span {
+        font-size: 9px !important;
+    }
+    .contact-item img {
+        height: 11px !important;
+    }
+}
+
+/* =========================================
+   АБСОЛЮТНЫЙ ФИНАЛ: ШАПКА БЕЗ КОНФЛИКТОВ
+   ========================================= */
+
+/* 1. ПЛАНШЕТЫ (от 768px до 1024px) - Контакты в РЯД по центру */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .header__contacts {
+        display: flex !important;
+        flex-direction: row !important; /* В строку */
+        justify-content: center !important; /* По центру */
+        align-items: center !important;
+        flex-grow: 1 !important; /* Занимает всё свободное место */
+        gap: 15px !important;
+        margin: 0 10px !important;
+    }
+    
+    .contact-item {
+        font-size: 13px !important;
+        white-space: nowrap !important;
+    }
+    
+    .contact-item img {
+        height: 16px !important;
+    }
+}
+
+/* 2. ТЕЛЕФОНЫ (строго до 767px) - Контакты в КОЛОНКУ по центру */
+@media (max-width: 767px) {
+    .header__contacts {
+        display: flex !important;
+        flex-direction: column !important; /* В колонку */
+        justify-content: center !important; 
+        align-items: center !important; /* Выравниваем по центру */
+        flex-grow: 1 !important; /* Занимает всё свободное место */
+        text-align: center !important;
+        gap: 4px !important;
+        margin: 0 10px !important;
+    }
+    
+    .contact-item {
+        gap: 5px !important;
+        justify-content: center !important;
+    }
+    
+    .contact-item span {
+        font-size: 10px !important; 
+    }
+    
+    .contact-item img {
+        height: 12px !important; 
+        width: auto !important;
+    }
+}
+
+
+/* =========================================
+   ИДЕАЛЬНЫЙ АДАПТИВ ШАПКИ С 600PX
+   ========================================= */
+
+/* 1. ОТ 600PX ДО 1024PX (Планшеты и большие телефоны) - Контакты в РЯД */
+@media (min-width: 600px) and (max-width: 1024px) {
+    .header__contacts {
+        display: flex !important;
+        flex-direction: row !important; /* В линию */
+        justify-content: center !important; 
+        align-items: center !important;
+        flex-grow: 1 !important; 
+        gap: 15px !important;
+        margin: 0 10px !important;
+    }
+    
+    .contact-item {
+        font-size: 13px !important;
+        white-space: nowrap !important;
+    }
+    
+    .contact-item img {
+        height: 16px !important;
+    }
+}
+
+/* 2. ДО 599PX (Телефоны) - Контакты в КОЛОНКУ */
+@media (max-width: 599px) {
+    .header__contacts {
+        display: flex !important;
+        flex-direction: column !important; /* В столбик */
+        justify-content: center !important; 
+        align-items: center !important; 
+        flex-grow: 1 !important; 
+        text-align: center !important;
+        gap: 4px !important;
+        margin: 0 10px !important;
+    }
+    
+    .contact-item {
+        gap: 5px !important;
+        justify-content: center !important;
+    }
+    
+    .contact-item span {
+        font-size: 10px !important; 
+    }
+    
+    .contact-item img {
+        height: 12px !important; 
+        width: auto !important;
+    }
+}
+
+/* 3. ДО 420PX (Маленькие телефоны) - Чуть уменьшаем шрифт */
+@media (max-width: 420px) {
+    .contact-item span {
+        font-size: 9px !important;
+    }
+    .contact-item img {
+        height: 11px !important;
+    }
+}

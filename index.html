@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДРЕВО - Корпусная мебель</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./images/icon.png">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header__inner">
+            <div class="logo">
+                <a href="#"><img src="./images/logo.png" alt="Логотип ДРЕВО"></a>
+            </div>
+            
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="#about">О производстве</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#partners">Партнеры</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#SEO">О нас</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__contacts">
+                <div class="contact-item">
+                    <img src="./images/message.png" alt="Иконка почты">
+                    <span>info@drevo-mebel.ru</span>
+                </div>
+                <div class="contact-item">
+                    <img src="./images/clock.png" alt="Иконка часов">
+                    <span>Ежедневно 09:00-20:00</span>
+                </div>
+                <div class="contact-item phone">
+                    <img src="./images/number.png" alt="Иконка телефона">
+                    <span>+7 (812) 000-00-00</span>
+                </div>
+            </div>
+
+            <div class="mobile-contacts">
+                    <a href="mailto:info@drevo-mebel.ru">
+                        <img src="./images/message.png" alt="Почта">
+                        info@drevo-mebel.ru
+                    </a>
+                    <a href="tel:+78120000000">
+                        <img src="./images/number.png" alt="Телефон">
+                        +7 (812) 000-00-00
+                    </a>
+                    <a href="#" style="cursor: default;">
+                        <img src="./images/clock.png" alt="Часы">
+                        Ежедневно 09:00-20:00
+                    </a>
+                </div>
+                    
+            
+            <!-- Кнопка бургер для мобильных -->
+            <button class="burger" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ПЕРВЫЙ ЭКРАН (HERO) -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <h1>Любая корпусная мебель для вас</h1>
+                <p class="hero-subtitle">Оформите заявку и получите дизайн-проект в подарок!</p>
+                <ul class="hero-list">
+                    <li><span>✓</span> Бесплатная разработка дизайна</li>
+                    <li><span>✓</span> Возможен выезд специалиста с замером</li>
+                    <li><span>✓</span> Широкий ассортимент материалов и цветов</li>
+                </ul>
+                <a href="#zayavka"><button class="btn-primary open-modal">Отправить заявку</button></a>
+            </div>
+            <div class="hero-image" id="about">
+                <!-- ВСТАВЬТЕ БОЛЬШОЕ ФОТО МЕБЕЛИ -->
+                <img src="./images/set_cupboard.png" alt="Корпусная мебель">
+            </div>
+        </div>
+    </section>
+
+    <!-- МЫ ПРОИЗВОДИМ -->
+    <section class="produce">
+        <div class="container">
+            <h2 class="section-title">Мы производим</h2>
+            <div class="produce-grid">
+                <div class="produce-card">
+                    <img src="./images/cupe.png" alt="Шкафы-купе">
+                    <div class="produce-title">Шкафы-купе</div>
+                </div>
+                <div class="produce-card">
+                    <img src="./images/kitchen.png" alt="Кухни">
+                    <div class="produce-title">Кухни</div>
+                </div>
+                <div class="produce-card">
+                    <img src="./images/plowing.png" alt="Шкафы распашные">
+                    <div class="produce-title">Шкафы распашные</div>
+                </div>
+                <div class="produce-card">
+                    <img src="./images/dresser.png" alt="Комоды и тумбы">
+                    <div class="produce-title">Комоды и тумбы</div>
+                </div>
+                <div class="produce-card">
+                    <img src="./images/hallway.png" alt="Мебель для прихожей">
+                    <div class="produce-title">Мебель для прихожей</div>
+                </div>
+                <div class="produce-card">
+                    <img src="./images/living_room.png" alt="Мебель для гостиной">
+                    <div class="produce-title">Мебель для гостиной</div>
+                </div>
+                <div class="produce-card">
+                    <img src="./images/sleep.png" alt="Мебель для спальни">
+                    <div class="produce-title">Мебель для спальни</div>
+                </div>
+                <div class="produce-card">
+                    <img src="./images/order.png" alt="Мебель под заказ">
+                    <div class="produce-title" id="catalog">Мебель под заказ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ ТОВАРОВ -->
+    <section class="catalog" >
+        <div class="container">
+            <h2 class="section-title">Каталог товаров</h2>
+            
+            <!-- Вкладки -->
+            <div class="catalog-tabs">
+                <button class="tab-btn active" data-category="all">Все товары</button>
+                <button class="tab-btn" data-category="kitchens">Кухни</button>
+                <button class="tab-btn" data-category="wardrobes">Шкафы-купе</button>
+                <button class="tab-btn" data-category="sliding">Распашные шкафы</button>
+                <button class="tab-btn" data-category="dressers">Комоды и тумбы</button>
+                <button class="tab-btn" data-category="hallway">Для прихожей</button>
+                <button class="tab-btn" data-category="living">Для гостиной</button>
+                <button class="tab-btn" data-category="bedroom">Для спальни</button>
+            </div>
+
+            <!-- Сетка товаров -->
+            <div class="catalog-grid" id="catalog-grid">
+                <!-- Карточка 1 -->
+                <div class="product-card" data-category="wardrobes sliding">
+                    <div class="product-img">
+                        <img src="./images/Кamelia.png" alt="Шкаф-купе Кamelia">
+                    </div>
+                    <h3 class="product-title">Шкаф-купе Каmelia 151 дуб</h3>
+                    <div class="product-price">26 100 ₽</div>
+                    <div class="product-dims">
+                        <div><span>высота</span><strong>2000</strong></div>
+                        <div><span>ширина</span><strong>1900</strong></div>
+                        <div><span>глубина</span><strong>439</strong></div>
+                    </div>
+                </div>
+                <!-- Карточка 2 -->
+                <div class="product-card" data-category="kitchens">
+                    <div class="product-img">
+                        <img src="./images/tb.png" alt="Кухня ТБ">
+                    </div>
+                    <h3 class="product-title">Кухня ТБ Серифос премиум, фисташковый</h3>
+                    <div class="product-price">26 100 ₽</div>
+                    <div class="product-dims">
+                        <div><span>высота</span><strong>2000</strong></div>
+                        <div><span>ширина</span><strong>1900</strong></div>
+                        <div><span>глубина</span><strong>439</strong></div>
+                    </div>
+                </div>
+                <!-- Карточка 3 -->
+                <div class="product-card" data-category="wardrobes sliding">
+                    <div class="product-img">
+                        <img src="./images/Кamelia.png" alt="Шкаф-купе Кamelia">
+                    </div>
+                    <h3 class="product-title">Шкаф-купе Каmelia 151 дуб</h3>
+                    <div class="product-price">18 000 ₽</div>
+                    <div class="product-dims">
+                        <div><span>высота</span><strong>2000</strong></div>
+                        <div><span>ширина</span><strong>1900</strong></div>
+                        <div><span>глубина</span><strong>439</strong></div>
+                    </div>
+                </div>
+                <!-- Карточка 4 -->
+                <div class="product-card" data-category="kitchens">
+                    <div class="product-img">
+                        <img src="./images/tb.png" alt="Кухня ТБ">
+                    </div>
+                    <h3 class="product-title">Кухня ТБ Серифос премиум, фисташковый</h3>
+                    <div class="product-price">26 100 ₽</div>
+                    <div class="product-dims">
+                        <div><span>высота</span><strong>2000</strong></div>
+                        <div><span>ширина</span><strong>1900</strong></div>
+                        <div><span>глубина</span><strong>439</strong></div>
+                    </div>
+                </div>
+                
+            </div>
+
+        </div>
+    </section>
+
+     <!-- ПРЕИМУЩЕСТВА -->
+    <section class="advantages">
+        <div class="container">
+            <h2 class="section-title">Наши преимущества</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <img src="./images/pk.png" alt="Icon" class="adv-icon">
+                    <h3>Бесплатный дизайн проект</h3>
+                    <p>Создадим подробный визуальный макет вашей будущей мебели с учетом всех пожеланий и особенностей комнаты.</p>
+                </div>
+                <div class="advantage-card">
+                    <img src="./images/guaranty.png" alt="Icon" class="adv-icon">
+                    <h3>Фабричная гарантия</h3>
+                    <p>Производим качественную и надежную мебель, предоставляем гарантию 18 месяцев на всю продукцию</p>
+                </div>
+                <div class="advantage-card">
+                    <img src="./images/sample.png" alt="Icon" class="adv-icon">
+                    <h3>Выезд замерщика</h3>
+                    <p>Специалист приедет к вам, сделает точные замеры помещения и поможет определиться с выбором материалов.</p>
+                </div>
+                <div class="advantage-card">
+                    <img src="./images/time.png" alt="Icon" class="adv-icon">
+                    <h3>Быстрое изготовление</h3>
+                    <p>Изготовим вашу мебель на заказ всего за 15-20 рабочих дней на современном высокотехнологичном оборудовании.</p>
+                </div>
+                <div class="advantage-card">
+                    <img src="./images/shop.png" alt="Icon" class="adv-icon">
+                    <h3>Выставочный зал с образцами мебели</h3>
+                    <p>Можно в живую оценить качество материалов, фурнитуры, фактуры, цветов и получить консультацию дизайнера</p>
+                </div>
+                <div class="advantage-card" id="zayavka">
+                    <img src="./images/tools.png" alt="Icon" class="adv-icon">
+                    <h3>Доставка и сборка</h3>
+                    <p>Собственная служба доставки и сборки. Контролируем доставку и сборку мебели до установки у вас дома.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- КОНСУЛЬТАЦИЯ -->
+        <section class="consultation" id="contacts">
+            <div class="container consult-container">
+                <div class="consult-info">
+                    <h2>Проконсультируем и подберем мебель для любой комнаты из каталога</h2>
+                    <ul class="consult-list">
+                        <li><span>✓</span> Низкая стоимость</li>
+                        <li><span>✓</span> Короткий срок производства</li>
+                        <li><span>✓</span> Наличие на складе</li>
+                        <li><span>✓</span> Высокое качество</li>
+                    </ul>
+                </div>
+                <div class="consult-image">
+                    <!-- ФОТО ДЛЯ БЛОКА КОНСУЛЬТАЦИИ -->
+                    <img src="./images/monitors.png" alt="Мебель">
+                </div>
+                <div class="consult-form-wrapper">
+                    <h3>Оставьте заявку на консультацию!</h3>
+                    <form class="consult-form">
+                        <input type="text" placeholder="Ваше имя" pattern="[А-Яа-яЁё\s\-]+" title="Пожалуйста, используйте только русские буквы" required>
+                        <input type="tel" placeholder="Ваш номер телефона " title="+7(XXX)-XXX-XX-XX" required>
+                        <button type="submit" class="btn-primary btn-full">Получить консультацию</button>
+                        <label class="checkbox-label">
+                            <input type="checkbox" required checked>
+                            <span id="reviews">Согласен на обработку персональных данных</span>
+                        </label>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    <!-- Отзывы (Слайдер JS) -->
+            <section class="reviews">
+                <div class="container">
+                    <h2 class="section-title">Отзывы от наших заказчиков - лучшая оценка наших работ!</h2>
+                    
+                    <div class="slider-container">
+                        <button class="slider-btn slider-btn--prev" aria-label="Назад"><img src="./images/left.png" alt="Стрелка влево"></button>
+                        
+                        <div class="slider-viewport">
+                            <div class="slider-track">
+                                <!-- Отзыв 1 -->
+                                <div class="review-card">
+                                    <div class="review-card__header">
+                                        <div>
+                                            <h4>Кирилл Икашкин</h4>
+                                            <span class="review-date">02.10.2026</span>
+                                        </div>
+                                        <div class="stars"><img src="./images/stars.png" alt="4 звезды из 5"></div>
+                                    </div>
+                                    <p class="review-text">Заказывали кухню по индивидуальным размерам. Очень довольны результатом: материалы отличные, а сборщики всё сделали быстро и аккуратно.</p>
+                                    <button class="read-more-btn">Показать ещё</button>
+                                    <div class="review-images">
+                                        <img src="./images/image.png" alt="Фото отзыва 1">
+                                        <img src="./images/image.png" alt="Фото отзыва 1">
+                                    </div>
+                                </div>
+                                <!-- Отзыв 2 -->
+                                <div class="review-card">
+                                    <div class="review-card__header">
+                                        <div>
+                                            <h4>Даня Котиков</h4>
+                                            <span class="review-date">14.11.2026</span>
+                                        </div>
+                                        <div class="stars"><img src="./images/starts5.png" alt="4 звезды из 5"></div>
+                                    </div>
+                                    <p class="review-text">Отличный сервис от первого замера до финальной установки. Мебель получилась именно такой, как мы хотели, спасибо огромное за работу!</p>
+                                    <button class="read-more-btn">Показать ещё</button>
+                                    <div class="review-images">
+                                        <img src="./images/image.png" alt="Фото отзыва 1">
+                                        
+                                    </div>
+                                </div>
+                                <!-- Отзыв 3 -->
+                                <div class="review-card">
+                                    <div class="review-card__header">
+                                        <div>
+                                            <h4>Алина Кузнецова</h4>
+                                            <span class="review-date">21.11.2026</span>
+                                        </div>
+                                        <div class="stars"><img src="./images/starts5.png" alt="4 звезды из 5"></div>
+                                    </div>
+                                    <p class="review-text">Долго выбирали фабрику для шкафа-купе, остановились на «Древо» и не пожалели. Дизайнер помог с проектом, а изготовили мебель даже раньше срока! Я в восторге :)</p>
+                                    <button class="read-more-btn">Показать ещё</button>
+                                    <div class="review-images">
+                                        <img src="./images/image.png" alt="Фото отзыва 1">
+                                        <img src="./images/image.png" alt="Фото отзыва 1">
+                                    </div>
+                                </div>
+                                <!-- Отзыв 4 (для демонстрации скролла) -->
+                                <div class="review-card">
+                                    <div class="review-card__header">
+                                        <div>
+                                            <h4>Анна Иванова</h4>
+                                            <span class="review-date">10.12.2026</span>
+                                        </div>
+                                        <div class="stars"><img src="./images/starts5.png" alt="5 звезд из 5"></div>
+                                    </div>
+                                    <p class="review-text">Отличная компания! Сделали кухню мечты в срок. Качество материалов на высоте, сборщики аккуратные. Рекомендую всем друзьям и знакомым. Спасибо за отличный сервис!</p>
+                                    <button class="read-more-btn">Показать ещё</button>
+                                    <div class="review-images" id="partners">
+                                        <img src="./images/image.png" alt="Фото отзыва 1" >
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="slider-btn slider-btn--next" aria-label="Вперед"><img src="./images/right.png" alt="Стрелка вправо"></button>
+                    </div>
+                    <!-- Индикатор прогресса (линия снизу) -->
+                    <div class="slider-progress">
+                        <div class="slider-progress__bar" ></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПАРТНЕРЫ -->
+    <section class="partners" >
+        <div class="container">
+            <h2 class="section-title">Партнеры</h2>
+            <div class="partners-grid">
+                <!-- ЗАМЕНИТЕ НА ЛОГОТИПЫ ПАРТНЕРОВ -->
+                <img src="./images/cherepovets.png" alt="Череповец">
+                <img src="./images/lovilucci.png" alt="Lovilucci">
+                <img src="./images/egger.png" alt="e egger">
+                <img src="./images/blum.png" alt="blum">
+                <img src="./images/domowoy.png" alt="Домовой">
+                <img src="./images/GTV.png" alt="GTV">
+                <img src="./images/skif.png" alt="скиф" id="SEO">
+                <img src="./images/kronospan.png" alt="kronospan">
+            </div>
+        </div>
+    </section>
+
+    <!-- SEO Текст -->
+        <section class="seo-text" >
+            <div class="container">
+                <h2 class="section-title">Корпусная мебель от фабрики «ДРЕВО-МЕБЕЛЬ»</h2>
+                <div class="seo-content">
+                    <h3>Стильная корпусная мебель от производителя</h3>
+                    <p>Фабрика корпусной мебели «Древо» специализируется на производстве кухонных гарнитуров, шкафов, тумб, мебели для гостиной и спальни. Мебель изготавливается на собственных производственных площадях при помощи современного оборудования, снабженного программным управлением, и под присмотром опытных специалистов.</p>
+                    <p>Купить недорогую корпусную мебель от производителя – выгодно и с точки зрения бюджета, и с точки зрения удобства и экономии времени. Специалисты фабрики проконсультируют вас по вопросам:</p>
+                    <ul>
+                        <li>Ассортимента. Это и появление новинок, и особенности каждой серии, и методика подбора мебели.</li>
+                        <li>Технических характеристик. В том числе материалов, использованной фурнитуры, прочности, особенностей мебели.</li>
+                        <li>Дизайна. В каталоге представлена корпусная мебель в современном и в классическом стилях, различного цвета. С оформлением стеклом и зеркалом.</li>
+                        <li>Заказа. Вы можете не только купить готовую мебель, но и заказать ее по индивидуальному эскизу.</li>
+                    </ul>
+                    <p>Основная информация по всем этим вопросам есть на сайте в соответствующих разделах. Обратите внимание, что любая мебель может быть сделана в любых цветах и списка фабрики!</p>
+
+                    <h3>Купить готовую мебель или заказать индивидуальный проект?</h3>
+                    <p>Чтобы определиться с этим, нужно ответить на несколько вопросов. Они помогут сориентироваться в ассортименте.</p>
+                    <p><strong>Вопрос 1:</strong> Есть ли готовая мебель нужных габаритов?<br>
+                    Любые нестандартные размеры лучше сразу заказывать или уточнять наличие такой мебели у менеджера фабрики.</p>
+                    <p><strong>Вопрос 2:</strong> Есть ли нужный вид мебели?<br>
+                    Каталог готовых решений по корпусной мебели содержит большое количество наименований, он охватывает все стандартные предметы меблировки.</p>
+                    <p><strong>Вопрос 3:</strong> Нравится ли дизайн готовых решений?<br>
+                    Внешний вид мебели зависит от цвета корпуса и оформления дверей или фасадов. Готовые решения – это гарантированно гармоничное их сочетание, однако оно зависит только от фантазии дизайнера.</p>
+                    <p><strong>Вопрос 4:</strong> Устраивает ли комплектация?<br>
+                    Комплектация и наполнение указаны на сайте. Их можно дополнить, формируя шкаф или кухню под индивидуальные нужды.</p>
+                    <p>Если хотя бы один из ответов – «Нет», то лучше всего будет заказать корпусную мебель. Дизайнеры фабрики «Феста» работают с эскизами любой сложности. Они подберут оптимальное сочетание материалов, наполнения и размеров с учетом бюджета.</p>
+                    <p>В случае, если вы затрудняетесь с выбором или хотите получить подробную информацию по аспектам выбора, покупки мебели, ее доставки, сборки, гарантии – также обращайтесь к менеджерам фабрики по телефону или используя форму обратной связи на сайте!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <nav class="footer__nav">
+                <ul>
+                    <li><a href="#about">О производстве</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#partners">Партнеры</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#SEO">О нас</a></li>
+                </ul>
+            </nav>
+            <div class="footer__bottom">
+                <p>Политика компании в отношении обработки персональных данных</p>
+                <p>Copyright © 2026. Производство корпусной мебели «ДРЕВО-МЕБЕЛЬ». Все права защищены</p>
+                <div class="socials">
+                    <a href="#footer"><img src="./images/vk.png" alt="VK"></a>
+                    <a href="#footer"><img src="./images/tg.png" alt="Telegram"></a>
+                    <a href="#footer"><img src="./images/vatcap.png" alt="WhatsApp"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Модальное окно -->
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3>Заявка отправлена!</h3>
+        <p>Ожидайте, скоро вам позвонят!</p>
+    </div>
+</div>
+</body>
+</html>
